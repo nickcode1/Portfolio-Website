@@ -127,7 +127,7 @@ window.PORTFOLIO = {
             ],
             stack: ['Autodesk CAD', 'C Programming', 'Embedded', 'Inverse Kinematics', 'RC'],
             body: [
-                { media: [{ image: 'images/Projects/Mechatronics Applications/Main Assembly v100 side.png', caption: 'Main assembly, side view' }] },
+                { media: [{ image: 'images/Projects/Mechatronics Applications/Main Assembly v100 side centered.png', caption: 'Main assembly, side view' }] },
                 { media: [
                     { image: 'images/Projects/Mechatronics Applications/Container Collector Assembly MKIII v61.png', caption: 'Container collector assembly MKIII' },
                     { image: 'images/Projects/Mechatronics Applications/Container Collector Prototype .png', caption: 'Container collector prototype' },
