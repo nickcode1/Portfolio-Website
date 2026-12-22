@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkySweep, Nicholas Harrison</title>
+<meta name="description" content="Our team built a camera-based drone detection and tracking turret in under 20 hours and placed second at a university hackathon.">
+<link rel="canonical" href="https://thenickharrison.ca/projects/skysweep/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nicholas Harrison">
+<meta property="og:title" content="SkySweep, Nicholas Harrison">
+<meta property="og:description" content="Our team built a camera-based drone detection and tracking turret in under 20 hours and placed second at a university hackathon.">
+<meta property="og:url" content="https://thenickharrison.ca/projects/skysweep/">
+<meta property="og:image" content="https://thenickharrison.ca/media/skysweep/airport-control-demo-18s-1200.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16'/%3E%3C/svg%3E">
+<link rel="preload" href="/assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/barlow-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header wrap">
+<a class="site-name" href="/">Nicholas Harrison</a>
+<nav aria-label="Main">
+<ul>
+<li><a href="/about/">About</a></li>
+<li><a href="/resume.pdf">Résumé</a></li>
+<li><a href="mailto:n.harrison@mail.utoronto.ca">Email</a></li>
+</ul>
+</nav>
+</header>
+<main id="main" class="wrap">
+<article class="project">
+<header class="project-head">
+<h1 class="title">SkySweep</h1>
+<p class="outcome">Our team built a camera-based drone detection and tracking turret in under 20 hours and placed second at a university hackathon.</p>
+<p class="detail">University hackathon, second place. 2026, under 20 hours</p>
+</header>
+<figure class="fig fig-wide"><video controls playsinline preload="none" poster="/media/skysweep/airport-control-demo-18s-1200.jpg" width="1440" height="1080" aria-label="3D simulation of an airport at night: green towers around three runways, with lines from the towers to aircraft and birds, and detection counters at top left."><source src="/Videos/Airport%20Control%20Demo.mp4" type="video/mp4"></video><figcaption>Airport deployment demo. Towers around the runways track aircraft and birds; the counters at top left show live detections.</figcaption></figure>
+<div class="project-body">
+<p class="text">We chose to detect drones with cameras alone. Optical detection emits no radio signal and doesn’t disrupt the local spectrum, unlike RF jamming. My role on the team was hardware systems architect.</p>
+<h2 class="heading">From camera frame to turret aim</h2>
+<p class="text">A camera captures the airspace. A custom computer-vision model finds each drone’s x and y position in the frame, and the positions appear on a 2D operator display. The coordinates go to a microcontroller, which drives the turret’s servos to follow the drone.</p>
+<h2 class="heading">At the deadline the turret aimed itself but fired by hand</h2>
+<p class="text">The prototype identified and tracked drones in real time on the display, and the launcher swivelled and aimed from the detection feed. Firing still needed a manual trigger.</p>
+<h2 class="heading">LiDAR, acoustic detection and full autonomy are next</h2>
+<ul class="text bullets"><li>Add LiDAR for more accurate 3D tracking depth</li><li>Make detection more reliable across lighting and backgrounds</li><li>Detect the acoustic signature of a drone swarm against background noise</li><li>Send telemetry straight to the turret so it runs fully autonomously</li></ul>
+</div>
+</article>
+<p class="next"><a href="/projects/sim-cockpit/">Next project: Sim racing cockpit</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadcopter drone, Nicholas Harrison</title>
+<meta name="description" content="I built a quadcopter around my own ESP32 flight-control firmware and fly it with an Xbox controller.">
+<link rel="canonical" href="https://thenickharrison.ca/projects/quadcopter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nicholas Harrison">
+<meta property="og:title" content="Quadcopter drone, Nicholas Harrison">
+<meta property="og:description" content="I built a quadcopter around my own ESP32 flight-control firmware and fly it with an Xbox controller.">
+<meta property="og:url" content="https://thenickharrison.ca/projects/quadcopter/">
+<meta property="og:image" content="https://thenickharrison.ca/media/quadcopter/top-side-ortographic-1200.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16'/%3E%3C/svg%3E">
+<link rel="preload" href="/assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/barlow-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header wrap">
+<a class="site-name" href="/">Nicholas Harrison</a>
+<nav aria-label="Main">
+<ul>
+<li><a href="/about/">About</a></li>
+<li><a href="/resume.pdf">Résumé</a></li>
+<li><a href="mailto:n.harrison@mail.utoronto.ca">Email</a></li>
+</ul>
+</nav>
+</header>
+<main id="main" class="wrap">
+<article class="project">
+<header class="project-head">
+<h1 class="title">Quadcopter drone</h1>
+<p class="outcome">I built a quadcopter around my own ESP32 flight-control firmware and fly it with an Xbox controller.</p>
+<p class="detail">Personal project. Summer 2026</p>
+</header>
+<figure class="fig fig-wide"><img src="/media/quadcopter/top-side-ortographic-1200.jpg" srcset="/media/quadcopter/top-side-ortographic-480.jpg 480w, /media/quadcopter/top-side-ortographic-800.jpg 800w, /media/quadcopter/top-side-ortographic-1200.jpg 1200w, /media/quadcopter/top-side-ortographic-1350.jpg 1350w" sizes="(min-width: 1360px) 845px, (min-width: 720px) calc((100vw - 80px) * 0.66), calc(100vw - 40px)" width="1350" height="1080" alt="Render of the quadcopter from above at an angle: a white body with four white propellers on orange motors, on a black background." fetchpriority="high" decoding="async"><figcaption>Render of the airframe, designed in SolidWorks.</figcaption></figure>
+<div class="project-body">
+<p class="text">Most of the work was debugging hardware and firmware together. A misaligned IMU axis made the drone tip on takeoff, one ESC was faulty, and the battery voltage kept triggering low-battery cutoffs.</p>
+<h2 class="heading">One driveMotors() function mixes roll, pitch and yaw for all four motors</h2>
+<p class="text">The flight controller is an ESP32. It reads the Xbox controller through the Bluepad32 library and drives the ESCs through ESP32Servo. A driveMotors() function I wrote blends the roll, pitch and yaw commands into a separate speed for each motor. Orientation comes from an MPU6500 IMU, and stabilisation uses PID control.</p>
+<figure class="fig fig-wide"><img src="/media/quadcopter/top-view-1200.jpg" srcset="/media/quadcopter/top-view-480.jpg 480w, /media/quadcopter/top-view-800.jpg 800w, /media/quadcopter/top-view-1200.jpg 1200w, /media/quadcopter/top-view-1350.jpg 1350w" sizes="(min-width: 1360px) 845px, (min-width: 720px) calc((100vw - 80px) * 0.66), calc(100vw - 40px)" width="1350" height="1080" alt="Render of the quadcopter from directly above: a square white body with an arm and motor at each corner." loading="lazy" decoding="async"><figcaption>Render from above: the four motors whose speeds driveMotors() sets.</figcaption></figure>
+<h2 class="heading">1400KV motors on 40A ESCs, powered by a 3S LiPo</h2>
+<table class="text table"><caption>Main components</caption><thead><tr><th scope="col">Part</th><th scope="col">Component</th></tr></thead><tbody><tr><th scope="row">Flight controller</th><td>ESP32</td></tr><tr><th scope="row">IMU</th><td>MPU6500</td></tr><tr><th scope="row">Motors</th><td>A2212/10T 1400KV brushless</td></tr><tr><th scope="row">ESCs</th><td>40A brushless</td></tr><tr><th scope="row">Battery</th><td>3S LiPo</td></tr><tr><th scope="row">Pilot input</th><td>Xbox controller via Bluepad32</td></tr><tr><th scope="row">Airframe CAD</th><td>SolidWorks</td></tr></tbody></table>
+<figure class="fig fig-reading"><img src="/media/quadcopter/motor-view-1200.jpg" srcset="/media/quadcopter/motor-view-480.jpg 480w, /media/quadcopter/motor-view-800.jpg 800w, /media/quadcopter/motor-view-1200.jpg 1200w, /media/quadcopter/motor-view-1280.jpg 1280w" sizes="(min-width: 720px) 450px, calc(100vw - 40px)" width="1280" height="720" alt="Close-up render of an orange and grey brushless motor under a white propeller." loading="lazy" decoding="async"><figcaption>Close-up render of a motor on its arm.</figcaption></figure>
+</div>
+</article>
+<p class="next"><a href="/projects/flappy-bird-mpc/">Next project: Flappy Bird predictive controller</a></p>
+</main>
+</body>
+</html>

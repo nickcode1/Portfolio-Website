@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixed-wing drone, Nicholas Harrison</title>
+<meta name="description" content="We designed, built and flight-tested a fixed-wing drone with a foamboard chassis, a 3D-printed wing frame and an IMU-based PID autopilot.">
+<link rel="canonical" href="https://thenickharrison.ca/projects/fixed-wing-drone/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nicholas Harrison">
+<meta property="og:title" content="Fixed-wing drone, Nicholas Harrison">
+<meta property="og:description" content="We designed, built and flight-tested a fixed-wing drone with a foamboard chassis, a 3D-printed wing frame and an IMU-based PID autopilot.">
+<meta property="og:url" content="https://thenickharrison.ca/projects/fixed-wing-drone/">
+<meta property="og:image" content="https://thenickharrison.ca/media/fixed-wing-drone/top-view-1200.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16'/%3E%3C/svg%3E">
+<link rel="preload" href="/assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/barlow-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header wrap">
+<a class="site-name" href="/">Nicholas Harrison</a>
+<nav aria-label="Main">
+<ul>
+<li><a href="/about/">About</a></li>
+<li><a href="/resume.pdf">Résumé</a></li>
+<li><a href="mailto:n.harrison@mail.utoronto.ca">Email</a></li>
+</ul>
+</nav>
+</header>
+<main id="main" class="wrap">
+<article class="project">
+<header class="project-head">
+<h1 class="title">Fixed-wing drone</h1>
+<p class="outcome">We designed, built and flight-tested a fixed-wing drone with a foamboard chassis, a 3D-printed wing frame and an IMU-based PID autopilot.</p>
+<p class="detail">Course project, ME 5953 Embedded Flight Control Systems. Fall 2025, 3 months</p>
+</header>
+<figure class="fig fig-full"><img src="/media/fixed-wing-drone/top-view-1200.jpg" srcset="/media/fixed-wing-drone/top-view-480.jpg 480w, /media/fixed-wing-drone/top-view-800.jpg 800w, /media/fixed-wing-drone/top-view-1200.jpg 1200w, /media/fixed-wing-drone/top-view-1512.jpg 1512w" sizes="(min-width: 1360px) 1280px, (min-width: 720px) calc(100vw - 80px), calc(100vw - 40px)" width="1512" height="1000" alt="The finished fixed-wing drone photographed from above: a long straight wing covered in grey tape, a narrow white fuselage and a white tail." fetchpriority="high" decoding="async"><figcaption>The finished aircraft from above. The white panels at the outer trailing edges of the wing are the ailerons.</figcaption></figure>
+<div class="project-body">
+<p class="text">The wing had to stay within a weight limit and still be durable. Its skeleton is a row of 3D-printed ribs in the SG6040 airfoil section, joined by carbon-fibre rods. Printing the ribs in lightweight PLA instead of regular PLA cut the wing’s mass by 65 percent.</p>
+<figure class="fig fig-wide"><img src="/media/fixed-wing-drone/frame-1117.jpg" srcset="/media/fixed-wing-drone/frame-480.jpg 480w, /media/fixed-wing-drone/frame-800.jpg 800w, /media/fixed-wing-drone/frame-1117.jpg 1117w" sizes="(min-width: 1360px) 845px, (min-width: 720px) calc((100vw - 80px) * 0.66), calc(100vw - 40px)" width="1117" height="993" alt="CAD model of the wing skeleton: red airfoil-shaped ribs threaded onto two grey rods." loading="lazy" decoding="async"><figcaption>Wing skeleton in CAD. The carbon-fibre rods pass through every rib and act as the spars.</figcaption></figure>
+<figure class="fig fig-reading"><img src="/media/fixed-wing-drone/aileron-servo-mount-me5953-with-6-5-inch-chord-v13-1200.jpg" srcset="/media/fixed-wing-drone/aileron-servo-mount-me5953-with-6-5-inch-chord-v13-480.jpg 480w, /media/fixed-wing-drone/aileron-servo-mount-me5953-with-6-5-inch-chord-v13-800.jpg 800w, /media/fixed-wing-drone/aileron-servo-mount-me5953-with-6-5-inch-chord-v13-1200.jpg 823w" sizes="(min-width: 720px) 450px, calc(100vw - 40px)" width="823" height="723" alt="CAD model of a red, wedge-shaped aileron servo mount with a rectangular servo pocket." loading="lazy" decoding="async"><figcaption>Aileron servo mount, sized for the wing’s 6.5-inch chord. The servo sits in the rectangular pocket.</figcaption></figure>
+<h2 class="heading">The autopilot holds roll and pitch against reference angles</h2>
+<p class="text">The flight controller reads pitch, roll and yaw from an MPU-6050 IMU. A PID controller compares measured roll and pitch with reference angles. The size of each error sets how far the ailerons and elevator deflect, and its sign sets the direction, so the aircraft holds its attitude without pilot input.</p>
+<figure class="fig fig-full"><img src="/media/fixed-wing-drone/autopilotflowchart-drawio-1191.png" srcset="/media/fixed-wing-drone/autopilotflowchart-drawio-480.png 480w, /media/fixed-wing-drone/autopilotflowchart-drawio-800.png 800w, /media/fixed-wing-drone/autopilotflowchart-drawio-1191.png 1191w" sizes="(min-width: 1360px) 1280px, (min-width: 720px) calc(100vw - 80px), calc(100vw - 40px)" width="1191" height="800" alt="Flowchart of the autopilot: set reference roll and pitch, measure roll and pitch with the IMU, compute the difference in a PID controller, then set elevator and aileron deflections." loading="lazy" decoding="async"><figcaption>Autopilot logic. Roll errors drive the ailerons in opposite directions on each side; pitch errors drive the elevator.</figcaption></figure>
+<h2 class="heading">The brief covered airfoil choice, wing geometry, forces and control</h2>
+<ul class="text bullets"><li>Choose an airfoil from airfoil data</li><li>Set the wing’s twist, sweep and dihedral or anhedral</li><li>Size the span and chord to produce the lift required</li><li>Calculate the aerodynamic forces on the wing and fuselage</li><li>Calculate how the wingtips change lift and drag</li><li>Design and build a durable wing within the weight limit</li><li>Design a control algorithm that keeps the aircraft level without pilot input</li></ul>
+<ul class="text links"><li><a href="https://www.youtube.com/watch?v=eBkKeZWz6Xw">Flight test video on YouTube</a></li></ul>
+</div>
+</article>
+<p class="next"><a href="/projects/quadcopter/">Next project: Quadcopter drone</a></p>
+</main>
+</body>
+</html>

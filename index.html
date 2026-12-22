@@ -1,96 +1,73 @@
 <!DOCTYPE html>
-<html lang="en" data-phosphor="green">
+<html lang="en-CA">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nicholas Harrison - Portfolio</title>
-    <meta name="description" content="Portfolio of Nicholas Harrison, MEng Robotics student at the University of Toronto: drones, control systems, embedded firmware and mechanical design.">
-    <meta name="theme-color" content="#080907">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23050e07'/%3E%3Crect x='5' y='3' width='6' height='10' fill='%231aff80'/%3E%3C/svg%3E">
-    <script>
-        (function () {
-            try {
-                var saved = JSON.parse(localStorage.getItem('termlink-settings') || '{}');
-                if (saved.phosphor) document.documentElement.setAttribute('data-phosphor', saved.phosphor);
-            } catch (e) {}
-        })();
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="terminal.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nicholas Harrison, robotics and mechanical engineering</title>
+<meta name="description" content="Nicholas Harrison, MEng robotics student at the University of Toronto: a fixed-wing drone, ESP32 quadcopter firmware and a model predictive controller.">
+<link rel="canonical" href="https://thenickharrison.ca/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nicholas Harrison">
+<meta property="og:title" content="Nicholas Harrison, robotics and mechanical engineering">
+<meta property="og:description" content="Nicholas Harrison, MEng robotics student at the University of Toronto: a fixed-wing drone, ESP32 quadcopter firmware and a model predictive controller.">
+<meta property="og:url" content="https://thenickharrison.ca/">
+<meta property="og:image" content="https://thenickharrison.ca/media/fixed-wing-drone/top-view-1200.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16'/%3E%3C/svg%3E">
+<link rel="preload" href="/assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/barlow-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>(function(){var h=decodeURIComponent(location.hash.slice(1));if(h.charAt(0)!=='/')return;var m={"/":"/","/archive":"/","/config":"/","/personnel":"/about/","/research":"/about/#publications","/contact":"/about/#contact","/archive/fixed-wing":"/projects/fixed-wing-drone/","/archive/quadcopter":"/projects/quadcopter/","/archive/flappy-mpc":"/projects/flappy-bird-mpc/","/archive/ball-sorter":"/projects/ball-collecting-robot/","/archive/landing-gear":"/projects/landing-gear/","/archive/skysweep":"/projects/skysweep/","/archive/sim-cockpit":"/projects/sim-cockpit/","/archive/monitor-stands":"/projects/audio-monitor-stands/","/archive/meeting-minutes":"/projects/meeting-minutes/"};location.replace(m[h]||'/');})();</script>
 </head>
 <body>
-    <div class="room">
-        <div class="monitor">
-            <div class="screen" id="screen">
-                <div class="scroller" id="scroller">
-                    <header class="term-header" id="header" hidden>
-                        <p>Welcome to Nick's Portfolio</p>
-                        <!-- <p>OS &mdash; Version 1.0</p> -->
-                        <!-- <p class="t-rule" aria-hidden="true">=========================================</p> -->
-                    </header>
-                    <main class="t-view" id="view"></main>
-                    <p class="prompt" id="prompt" hidden><span aria-hidden="true">&gt;</span><span id="prompt-text"></span><span class="cursor" aria-hidden="true"></span></p>
-                    <noscript>
-                        <p>This terminal needs JavaScript to run.</p>
-                        <p>Nicholas Harrison - MEng Robotics, University of Toronto</p>
-                        <p><a href="mailto:n.harrison@mail.utoronto.ca">n.harrison@mail.utoronto.ca</a></p>
-                        <p><a href="https://github.com/nickcode1">github.com/nickcode1</a></p>
-                        <p><a href="https://www.linkedin.com/in/nickharrison-/">linkedin.com/in/nickharrison-</a></p>
-                    </noscript>
-                </div>
-                <div class="fx fx-roll" aria-hidden="true"></div>
-                <div class="fx fx-scan" aria-hidden="true"></div>
-                <div class="fx fx-vignette" aria-hidden="true"></div>
-            </div>
-            <p class="hints" aria-hidden="true">
-                <span><b>W/S</b> or <b>&uarr;/&darr;</b> Select</span>
-                <span><b>Enter</b> Accept</span>
-                <span><b>Esc</b> Back</span>
-            </p>
-        </div>
-    </div>
-
-    <!-- Maps image luminance onto the phosphor colour; terminal.js fills in the matrix values. -->
-    <svg class="filters" width="0" height="0" aria-hidden="true" focusable="false">
-        <filter id="tint" color-interpolation-filters="sRGB">
-            <!-- Lift the shadows so dark CAD parts still read on the screen -->
-            <feComponentTransfer>
-                <feFuncR type="gamma" exponent="0.7"/>
-                <feFuncG type="gamma" exponent="0.7"/>
-                <feFuncB type="gamma" exponent="0.7"/>
-            </feComponentTransfer>
-            <feColorMatrix class="tint-matrix" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
-        </filter>
-        <filter id="tint-invert" color-interpolation-filters="sRGB">
-            <feComponentTransfer>
-                <feFuncR type="table" tableValues="1 0"/>
-                <feFuncG type="table" tableValues="1 0"/>
-                <feFuncB type="table" tableValues="1 0"/>
-            </feComponentTransfer>
-            <feColorMatrix class="tint-matrix" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
-        </filter>
-        <!-- Desktop variants: same mapping, but let some of the original colour through -->
-        <filter id="tint-soft" color-interpolation-filters="sRGB">
-            <feComponentTransfer>
-                <feFuncR type="gamma" exponent="0.7"/>
-                <feFuncG type="gamma" exponent="0.7"/>
-                <feFuncB type="gamma" exponent="0.7"/>
-            </feComponentTransfer>
-            <feColorMatrix class="tint-matrix-soft" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
-        </filter>
-        <filter id="tint-invert-soft" color-interpolation-filters="sRGB">
-            <feComponentTransfer>
-                <feFuncR type="table" tableValues="1 0"/>
-                <feFuncG type="table" tableValues="1 0"/>
-                <feFuncB type="table" tableValues="1 0"/>
-            </feComponentTransfer>
-            <feColorMatrix class="tint-matrix-soft" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
-        </filter>
-    </svg>
-
-    <script src="content.js"></script>
-    <script src="terminal.js"></script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header wrap">
+<a class="site-name" href="/">Nicholas Harrison</a>
+<nav aria-label="Main">
+<ul>
+<li><a href="/about/">About</a></li>
+<li><a href="/resume.pdf">Résumé</a></li>
+<li><a href="mailto:n.harrison@mail.utoronto.ca">Email</a></li>
+</ul>
+</nav>
+</header>
+<main id="main" class="wrap">
+<h1 class="visually-hidden">Nicholas Harrison</h1>
+<p class="intro">I’m an MEng robotics student at the University of Toronto. I’ve built a quadcopter on my own ESP32 firmware, a predictive controller that plays Flappy Bird and, with a team, a fixed-wing drone.</p>
+<div class="works">
+<article class="work work-lead">
+<a class="work-image" href="/projects/fixed-wing-drone/" tabindex="-1" aria-hidden="true"><img src="/media/fixed-wing-drone/top-view-1200.jpg" srcset="/media/fixed-wing-drone/top-view-480.jpg 480w, /media/fixed-wing-drone/top-view-800.jpg 800w, /media/fixed-wing-drone/top-view-1200.jpg 1200w, /media/fixed-wing-drone/top-view-1512.jpg 1512w" sizes="(min-width: 1360px) 1280px, (min-width: 720px) calc(100vw - 80px), calc(100vw - 40px)" width="1512" height="1000" alt="The finished fixed-wing drone photographed from above: a long straight wing covered in grey tape, a narrow white fuselage and a white tail." fetchpriority="high" decoding="async"></a>
+<h2 class="work-title"><a href="/projects/fixed-wing-drone/">Fixed-wing drone</a></h2>
+<p class="work-summary">A foamboard aircraft with a PID autopilot and a 3D-printed wing that had to meet a weight limit; lightweight PLA cut the wing’s mass by 65 percent.</p>
+<p class="detail">2025</p>
+</article>
+<div class="work-pair">
+<article class="work work-seven">
+<a class="work-image" href="/projects/quadcopter/" tabindex="-1" aria-hidden="true"><img src="/media/quadcopter/top-side-ortographic-1200.jpg" srcset="/media/quadcopter/top-side-ortographic-480.jpg 480w, /media/quadcopter/top-side-ortographic-800.jpg 800w, /media/quadcopter/top-side-ortographic-1200.jpg 1200w, /media/quadcopter/top-side-ortographic-1350.jpg 1350w" sizes="(min-width: 1360px) 737px, (min-width: 720px) calc((100vw - 80px) * 0.575), calc(100vw - 40px)" width="1350" height="1080" alt="Render of the quadcopter from above at an angle: a white body with four white propellers on orange motors, on a black background." loading="lazy" decoding="async"></a>
+<h2 class="work-title"><a href="/projects/quadcopter/">Quadcopter drone</a></h2>
+<p class="work-summary">A quadcopter on my own ESP32 flight firmware; the hard part was debugging a misaligned IMU axis that tipped it on takeoff, a faulty ESC and low-battery cutoffs.</p>
+<p class="detail">2026</p>
+</article>
+<article class="work work-five">
+<a class="work-image" href="/projects/flappy-bird-mpc/" tabindex="-1" aria-hidden="true"><img src="/media/flappy-bird-mpc/demo-with-planning-36s-500.png" srcset="/media/flappy-bird-mpc/demo-with-planning-36s-500.png 500w" sizes="(min-width: 1360px) 519px, (min-width: 720px) calc((100vw - 80px) * 0.405), calc(100vw - 40px)" width="500" height="702" alt="The Flappy Bird clone with a red dashed line showing the controller’s planned path through the pipes." loading="lazy" decoding="async"></a>
+<h2 class="work-title"><a href="/projects/flappy-bird-mpc/">Flappy Bird predictive controller</a></h2>
+<p class="work-summary">A model predictive controller that plays Flappy Bird by itself; searching every flap sequence grows as 2<sup>N</sup>, so I moved to beam search: 790 sequences for a 100-step horizon.</p>
+<p class="detail">2026</p>
+</article>
+</div>
+</div>
+<section class="more" aria-labelledby="more-heading">
+<h2 id="more-heading" class="heading">Other projects</h2>
+<ul class="list">
+<li><h3 class="list-title"><a href="/projects/ball-collecting-robot/">Ball-collecting robot</a></h3><p class="list-line">RC robot with a jointed arm, built for a ball-collecting contest</p><p class="list-year">2024</p></li>
+<li><h3 class="list-title"><a href="/projects/landing-gear/">Retractable landing gear</a></h3><p class="list-line">Gear for a 700 kg aircraft that retracts by linear actuator alone</p><p class="list-year">2023</p></li>
+<li><h3 class="list-title"><a href="/projects/skysweep/">SkySweep</a></h3><p class="list-line">Camera-based drone tracking turret, second place at a hackathon</p><p class="list-year">2026</p></li>
+<li><h3 class="list-title"><a href="/projects/sim-cockpit/">Sim racing cockpit</a></h3><p class="list-line">Wooden cockpit sized to my own body, with a GT3 driving position</p><p class="list-year">2026</p></li>
+<li><h3 class="list-title"><a href="/projects/audio-monitor-stands/">Audio monitor stands</a></h3><p class="list-line">3D-printed speaker stands in two halves, joined without fasteners</p><p class="list-year">2024</p></li>
+<li><h3 class="list-title"><a href="/projects/meeting-minutes/">AI meeting minutes</a></h3><p class="list-line">Turns meeting recordings into minutes with decisions and actions</p><p class="list-year">2026</p></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

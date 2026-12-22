@@ -1,0 +1,194 @@
+{
+ "fixed-wing-drone/top-view": {
+  "stamp": "3cc7a0f28f21",
+  "files": [
+   "media/fixed-wing-drone/top-view-480.jpg",
+   "media/fixed-wing-drone/top-view-800.jpg",
+   "media/fixed-wing-drone/top-view-1200.jpg",
+   "media/fixed-wing-drone/top-view-1512.jpg"
+  ]
+ },
+ "fixed-wing-drone/frame": {
+  "stamp": "be023242f18d",
+  "files": [
+   "media/fixed-wing-drone/frame-480.jpg",
+   "media/fixed-wing-drone/frame-800.jpg",
+   "media/fixed-wing-drone/frame-1117.jpg"
+  ]
+ },
+ "fixed-wing-drone/aileron-servo-mount-me5953-with-6-5-inch-chord-v13": {
+  "stamp": "e01fffb423b1",
+  "files": [
+   "media/fixed-wing-drone/aileron-servo-mount-me5953-with-6-5-inch-chord-v13-480.jpg",
+   "media/fixed-wing-drone/aileron-servo-mount-me5953-with-6-5-inch-chord-v13-800.jpg",
+   "media/fixed-wing-drone/aileron-servo-mount-me5953-with-6-5-inch-chord-v13-1200.jpg"
+  ]
+ },
+ "fixed-wing-drone/autopilotflowchart-drawio": {
+  "stamp": "470e5c0ba289",
+  "files": [
+   "media/fixed-wing-drone/autopilotflowchart-drawio-480.png",
+   "media/fixed-wing-drone/autopilotflowchart-drawio-800.png",
+   "media/fixed-wing-drone/autopilotflowchart-drawio-1191.png"
+  ]
+ },
+ "quadcopter/top-side-ortographic": {
+  "stamp": "70ddd04a76cd",
+  "files": [
+   "media/quadcopter/top-side-ortographic-480.jpg",
+   "media/quadcopter/top-side-ortographic-800.jpg",
+   "media/quadcopter/top-side-ortographic-1200.jpg",
+   "media/quadcopter/top-side-ortographic-1350.jpg"
+  ]
+ },
+ "flappy-bird-mpc/demo-with-planning-36s": {
+  "stamp": "5ac230f5dbe0",
+  "files": [
+   "media/flappy-bird-mpc/demo-with-planning-36s-500.png"
+  ]
+ },
+ "about/profile": {
+  "stamp": "0d4d2e96a9d3",
+  "files": [
+   "media/about/profile-480.jpg",
+   "media/about/profile-562.jpg"
+  ]
+ },
+ "quadcopter/top-view": {
+  "stamp": "0e53d17e6b6e",
+  "files": [
+   "media/quadcopter/top-view-480.jpg",
+   "media/quadcopter/top-view-800.jpg",
+   "media/quadcopter/top-view-1200.jpg",
+   "media/quadcopter/top-view-1350.jpg"
+  ]
+ },
+ "quadcopter/motor-view": {
+  "stamp": "3b24616e72d9",
+  "files": [
+   "media/quadcopter/motor-view-480.jpg",
+   "media/quadcopter/motor-view-800.jpg",
+   "media/quadcopter/motor-view-1200.jpg",
+   "media/quadcopter/motor-view-1280.jpg"
+  ]
+ },
+ "flappy-bird-mpc/flappy-mpc-algo-drawio": {
+  "stamp": "b016ab85d833",
+  "files": [
+   "media/flappy-bird-mpc/flappy-mpc-algo-drawio-480.png",
+   "media/flappy-bird-mpc/flappy-mpc-algo-drawio-609.png"
+  ]
+ },
+ "flappy-bird-mpc/flappy-ai-demo-40s": {
+  "stamp": "9a84d87b1204",
+  "files": [
+   "media/flappy-bird-mpc/flappy-ai-demo-40s-480.png",
+   "media/flappy-bird-mpc/flappy-ai-demo-40s-740.png"
+  ]
+ },
+ "ball-collecting-robot/main-assembly-v100-angle-1": {
+  "stamp": "a353cc0db1b3",
+  "files": [
+   "media/ball-collecting-robot/main-assembly-v100-angle-1-480.jpg",
+   "media/ball-collecting-robot/main-assembly-v100-angle-1-800.jpg",
+   "media/ball-collecting-robot/main-assembly-v100-angle-1-1200.jpg",
+   "media/ball-collecting-robot/main-assembly-v100-angle-1-1600.jpg"
+  ]
+ },
+ "ball-collecting-robot/container-collector-prototype": {
+  "stamp": "97fd7447fe06",
+  "files": [
+   "media/ball-collecting-robot/container-collector-prototype-433.jpg"
+  ]
+ },
+ "ball-collecting-robot/container-collector-assembly-mkiii-v61": {
+  "stamp": "c0ef673166e1",
+  "files": [
+   "media/ball-collecting-robot/container-collector-assembly-mkiii-v61-480.jpg",
+   "media/ball-collecting-robot/container-collector-assembly-mkiii-v61-800.jpg",
+   "media/ball-collecting-robot/container-collector-assembly-mkiii-v61-1200.jpg"
+  ]
+ },
+ "ball-collecting-robot/collector-demo-5s": {
+  "stamp": "6bfa820be3f9",
+  "files": [
+   "media/ball-collecting-robot/collector-demo-5s-480.jpg",
+   "media/ball-collecting-robot/collector-demo-5s-720.jpg"
+  ]
+ },
+ "ball-collecting-robot/main-assembly-v100-angle-2": {
+  "stamp": "c8814dff3f38",
+  "files": [
+   "media/ball-collecting-robot/main-assembly-v100-angle-2-480.jpg",
+   "media/ball-collecting-robot/main-assembly-v100-angle-2-800.jpg",
+   "media/ball-collecting-robot/main-assembly-v100-angle-2-1200.jpg",
+   "media/ball-collecting-robot/main-assembly-v100-angle-2-1600.jpg"
+  ]
+ },
+ "landing-gear/ortho1": {
+  "stamp": "450a54013b09",
+  "files": [
+   "media/landing-gear/ortho1-480.jpg",
+   "media/landing-gear/ortho1-800.jpg",
+   "media/landing-gear/ortho1-1200.jpg",
+   "media/landing-gear/ortho1-1600.jpg",
+   "media/landing-gear/ortho1-1961.jpg"
+  ]
+ },
+ "landing-gear/locking-mechanism": {
+  "stamp": "61adfcdce511",
+  "files": [
+   "media/landing-gear/locking-mechanism-480.jpg",
+   "media/landing-gear/locking-mechanism-800.jpg",
+   "media/landing-gear/locking-mechanism-891.jpg"
+  ]
+ },
+ "skysweep/airport-control-demo-18s": {
+  "stamp": "33298119c995",
+  "files": [
+   "media/skysweep/airport-control-demo-18s-480.jpg",
+   "media/skysweep/airport-control-demo-18s-800.jpg",
+   "media/skysweep/airport-control-demo-18s-1200.jpg",
+   "media/skysweep/airport-control-demo-18s-1440.jpg"
+  ]
+ },
+ "sim-cockpit/render": {
+  "stamp": "7d83e0afddac",
+  "files": [
+   "media/sim-cockpit/render-480.jpg",
+   "media/sim-cockpit/render-800.jpg",
+   "media/sim-cockpit/render-1200.jpg"
+  ]
+ },
+ "sim-cockpit/build": {
+  "stamp": "704e95d82256",
+  "files": [
+   "media/sim-cockpit/build-480.jpg",
+   "media/sim-cockpit/build-768.jpg"
+  ]
+ },
+ "audio-monitor-stands/real-image": {
+  "stamp": "4a654e80e26a",
+  "files": [
+   "media/audio-monitor-stands/real-image-480.jpg",
+   "media/audio-monitor-stands/real-image-800.jpg",
+   "media/audio-monitor-stands/real-image-885.jpg"
+  ]
+ },
+ "audio-monitor-stands/render": {
+  "stamp": "50aa42110c36",
+  "files": [
+   "media/audio-monitor-stands/render-480.jpg"
+  ]
+ },
+ "meeting-minutes/home": {
+  "stamp": "0b359fe419ba",
+  "files": [
+   "media/meeting-minutes/home-480.jpg",
+   "media/meeting-minutes/home-800.jpg",
+   "media/meeting-minutes/home-1200.jpg",
+   "media/meeting-minutes/home-1600.jpg",
+   "media/meeting-minutes/home-2400.jpg"
+  ]
+ }
+}

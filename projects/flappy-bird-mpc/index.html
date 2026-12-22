@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flappy Bird predictive controller, Nicholas Harrison</title>
+<meta name="description" content="I wrote a model predictive controller that plays my Flappy Bird clone with no input; in the demo it reaches a score of 413 without crashing.">
+<link rel="canonical" href="https://thenickharrison.ca/projects/flappy-bird-mpc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nicholas Harrison">
+<meta property="og:title" content="Flappy Bird predictive controller, Nicholas Harrison">
+<meta property="og:description" content="I wrote a model predictive controller that plays my Flappy Bird clone with no input; in the demo it reaches a score of 413 without crashing.">
+<meta property="og:url" content="https://thenickharrison.ca/projects/flappy-bird-mpc/">
+<meta property="og:image" content="https://thenickharrison.ca/media/flappy-bird-mpc/demo-with-planning-36s-500.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16'/%3E%3C/svg%3E">
+<link rel="preload" href="/assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/barlow-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header wrap">
+<a class="site-name" href="/">Nicholas Harrison</a>
+<nav aria-label="Main">
+<ul>
+<li><a href="/about/">About</a></li>
+<li><a href="/resume.pdf">Résumé</a></li>
+<li><a href="mailto:n.harrison@mail.utoronto.ca">Email</a></li>
+</ul>
+</nav>
+</header>
+<main id="main" class="wrap">
+<article class="project">
+<header class="project-head">
+<h1 class="title">Flappy Bird predictive controller</h1>
+<p class="outcome">I wrote a model predictive controller that plays my Flappy Bird clone with no input; in the demo it reaches a score of 413 without crashing.</p>
+<p class="detail">Personal project. May 2026, 2 weeks</p>
+</header>
+<figure class="fig fig-reading"><video controls playsinline preload="none" poster="/media/flappy-bird-mpc/demo-with-planning-36s-500.png" width="500" height="702" aria-label="The Flappy Bird clone with a red dashed line showing the controller’s planned path through the pipes."><source src="/Videos/Demo%20with%20planning.mp4" type="video/mp4"></video><figcaption>The red dashed line is the input sequence the controller has chosen, simulated forward through the next pipes.</figcaption></figure>
+<div class="project-body">
+<p class="text">The controller makes one choice each frame: flap or don’t. Looking N frames ahead means scoring 2<sup>N</sup> input sequences every frame, which is O(N·2<sup>N</sup>) work. For a 100-step horizon that is 2<sup>100</sup>, about 1.27 × 10<sup>30</sup> sequences per timestep. Making that search tractable was the main problem.</p>
+<h2 class="heading">Beam search cuts a 100-step search from 2<sup>100</sup> sequences to 790</h2>
+<p class="text">I changed the search to a beam search. Instead of expanding every sequence, it keeps only the B lowest-cost sequences, so a horizon of N needs 2B(N − log<sub>2</sub>B + 1) − 2 evaluations. With N = 100 and a beam width of 4, that is 790 sequences per timestep.</p>
+<table class="text table"><caption>Sequences evaluated per timestep for a 100-step horizon</caption><thead><tr><th scope="col">Search</th><th scope="col">Sequences</th></tr></thead><tbody><tr><th scope="row">Exhaustive, first version</th><td>2<sup>100</sup> ≈ 1.27 × 10<sup>30</sup></td></tr><tr><th scope="row">Beam search, B = 4</th><td>790</td></tr></tbody></table>
+<h2 class="heading">Each sequence is scored on gap position, speed, flaps and crashes</h2>
+<p class="text">I simulate each candidate sequence forward and score it with a cost function of four terms: the bird’s distance from the centre line of the pipe gap, its velocity, whether it flaps and whether it crashes. The controller applies only the first input of the cheapest sequence, then searches again on the next frame.</p>
+<figure class="fig fig-reading"><img src="/media/flappy-bird-mpc/flappy-mpc-algo-drawio-609.png" srcset="/media/flappy-bird-mpc/flappy-mpc-algo-drawio-480.png 480w, /media/flappy-bird-mpc/flappy-mpc-algo-drawio-609.png 609w" sizes="(min-width: 720px) 450px, calc(100vw - 40px)" width="609" height="453" alt="Flowchart: generate the game, read pipe and bird positions, choose a sequence length N, generate all 2^N input sequences, simulate and score each one, apply the first input of the cheapest, then repeat." loading="lazy" decoding="async"><figcaption>The first version’s loop. Only the first input of the lowest-cost sequence reaches the bird before the search starts again from the new positions.</figcaption></figure>
+<h2 class="heading">A clone of the game came first</h2>
+<p class="text">The idea came from a video of a neural network learning Flappy Bird through reinforcement learning; I wanted to see whether model predictive control could do the same. I built a clone in Python with Pygame so I had a version I could manipulate, and matched it closely to the original before starting on the controller.</p>
+<figure class="fig fig-reading"><video controls playsinline preload="none" poster="/media/flappy-bird-mpc/flappy-ai-demo-40s-740.png" width="740" height="1080" aria-label="The Flappy Bird clone being played by the controller, with a speed multiplier shown on screen."><source src="/Videos/Flappy%20AI%20Demo.mp4" type="video/mp4"></video><figcaption>The controller playing with no input from me, sped up from 1x to 16x. The clip ends at a score of 413 without a crash.</figcaption></figure>
+<ul class="text links"><li><a href="https://github.com/nickcode1/Flappybird_Control">Source code on GitHub</a></li></ul>
+</div>
+</article>
+<p class="next"><a href="/projects/ball-collecting-robot/">Next project: Ball-collecting robot</a></p>
+</main>
+</body>
+</html>
