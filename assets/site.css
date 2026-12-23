@@ -19,8 +19,8 @@
 :root {
     --text: #000000;
     --muted: #5c5c5c;
-    --line: #d9d9d9;
-    --bg: #ffffff;
+    --line: #d8d0c4;
+    --bg: #f7f1e8; /* the build flattens transparent images onto this: rerun it after a change */
 
     --s1: 8px;
     --s2: 16px;
@@ -33,6 +33,7 @@
     --gutter: 24px;
     --measure: 450px; /* at most 65 characters a line of Barlow at 17px */
     --measure-small: 380px; /* the same for 14px captions */
+    --column: 560px; /* centred text column on project pages */
 }
 
 @media (max-width: 719px) {
@@ -348,7 +349,29 @@ figcaption,
     }
 }
 
-/* Project pages */
+/* Project pages: all text shares one centred column; larger figures are centred on the same axis. */
+
+.project-head,
+.project-body > .text,
+.project-body > .heading,
+.project .fig > figcaption,
+.next {
+    max-width: var(--column);
+    margin-inline: auto;
+}
+
+.project .fig {
+    margin-inline: auto;
+}
+
+.project .outcome {
+    max-width: none;
+}
+
+.project .outcome,
+.project-body > .text {
+    font-size: 18px;
+}
 
 .project-head {
     margin-top: var(--s4);
@@ -384,7 +407,7 @@ figcaption,
 }
 
 .fig-reading {
-    max-width: var(--measure);
+    max-width: var(--column);
 }
 
 .fig-wide {
@@ -402,7 +425,12 @@ figcaption,
     width: 100%;
     max-height: 85vh;
     object-fit: contain;
-    object-position: left top;
+    object-position: center top;
+}
+
+/* Diagrams saved on solid white: the white takes on the page colour. */
+.fig-blend img {
+    mix-blend-mode: multiply;
 }
 
 .fig video {

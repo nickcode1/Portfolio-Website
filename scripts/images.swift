@@ -2,8 +2,8 @@
 //
 // Reads a JSON array of jobs on stdin:
 //   [{ "src": "in.png", "out": "out-1024.jpg", "width": 1024, "format": "jpg", "quality": 0.82,
-//      "temperature": 0, "exposure": 0, "trim": false }]
-// Every image is flattened onto white, so transparent CAD renders sit on the page background.
+//      "temperature": 0, "exposure": 0, "trim": false, "background": "#ffffff" }]
+// Every image is flattened onto "background" (default white), so transparent CAD renders sit on the page background.
 // "temperature" (Kelvin shift, negative = cooler) and "exposure" (EV) are optional corrections.
 // "trim" removes fully transparent margins (keeping a small border); nothing visible is cropped.
 // Prints a JSON array of { "out", "width", "height" } on stdout.
@@ -22,6 +22,7 @@ struct Job: Decodable {
     let temperature: Double?
     let exposure: Double?
     let trim: Bool?
+    let background: String?
 }
 
 struct Result: Encodable {
@@ -58,6 +59,13 @@ func opaqueBounds(_ image: CGImage) -> CGRect? {
                   width: min(w, maxX + m + 1) - max(0, minX - m), height: min(h, maxY + m + 1) - max(0, minY - m))
 }
 
+// "#rrggbb" to an sRGB colour.
+func color(_ hex: String) -> CIColor {
+    guard hex.count == 7, let v = Int(hex.dropFirst(), radix: 16) else { fail("Bad colour \(hex)") }
+    return CIColor(red: CGFloat(v >> 16 & 255) / 255, green: CGFloat(v >> 8 & 255) / 255,
+                   blue: CGFloat(v & 255) / 255, colorSpace: srgb)!
+}
+
 func process(_ job: Job) -> Result {
     guard let source = CGImageSourceCreateWithURL(URL(fileURLWithPath: job.src) as CFURL, nil),
           var original = CGImageSourceCreateImageAtIndex(source, 0, nil) else {
@@ -91,8 +99,8 @@ func process(_ job: Job) -> Result {
     let width = Int((Double(original.width) * scale).rounded())
     let height = Int((Double(original.height) * scale).rounded())
     let extent = CGRect(x: 0, y: 0, width: width, height: height)
-    let white = CIImage(color: .white).cropped(to: extent)
-    image = image.composited(over: white).cropped(to: extent)
+    let backdrop = CIImage(color: color(job.background ?? "#ffffff")).cropped(to: extent)
+    image = image.composited(over: backdrop).cropped(to: extent)
 
     guard let rendered = context.createCGImage(image, from: extent, format: .RGBA8, colorSpace: srgb) else {
         fail("Cannot render \(job.src)")

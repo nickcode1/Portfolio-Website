@@ -18,6 +18,10 @@ const allProjects = await load('content/projects.mjs');
 
 // Projects without a body are listed on the home page but get no page of their own yet.
 const projects = allProjects;
+
+// Page background, from the stylesheet: transparent images are flattened onto it.
+const background = fs.readFileSync(path.join(root, 'assets/site.css'), 'utf8').match(/--bg:\s*(#[0-9a-f]{6})\b/i)?.[1];
+if (!background) throw new Error('assets/site.css needs a six-digit --bg colour');
 const hasPage = p => Array.isArray(p.body);
 
 // --- Images ---------------------------------------------------------------------------------
@@ -54,7 +58,7 @@ function image(src, owner, opts = {}) {
     const format = opts.format || 'jpg';
     const size = sourceSize(file); // before any trim: widths may then exceed the trimmed image, which the resizer caps
     const widths = WIDTHS.filter(w => w < size.width * 0.95).concat(size.width <= 2400 ? [size.width] : []);
-    const settings = { format, temperature: opts.temperature || 0, exposure: opts.exposure || 0, trim: !!opts.trim, quality: 0.82 };
+    const settings = { format, temperature: opts.temperature || 0, exposure: opts.exposure || 0, trim: !!opts.trim, quality: 0.82, background };
     const key = `${owner}/${slugify(path.basename(src))}`;
     const stamp = createHash('sha1')
         .update(fs.readFileSync(file)).update(JSON.stringify(settings)).update(JSON.stringify(widths))
@@ -129,7 +133,7 @@ const SPAN = {
     full: '(min-width: 1360px) 1280px, (min-width: 720px) calc(100vw - 80px), calc(100vw - 40px)',
     seven: '(min-width: 1360px) 737px, (min-width: 720px) calc((100vw - 80px) * 0.575), calc(100vw - 40px)',
     five: '(min-width: 1360px) 519px, (min-width: 720px) calc((100vw - 80px) * 0.405), calc(100vw - 40px)',
-    reading: '(min-width: 720px) 450px, calc(100vw - 40px)',
+    reading: '(min-width: 720px) 560px, calc(100vw - 40px)',
     wide: '(min-width: 1360px) 845px, (min-width: 720px) calc((100vw - 80px) * 0.66), calc(100vw - 40px)',
     half: '(min-width: 1360px) 628px, (min-width: 720px) calc((100vw - 104px) / 2), calc(100vw - 40px)'
 };
@@ -151,7 +155,7 @@ function media(fig, handle, { sizes, eager }) {
 
 function figure(fig, handle, { eager = false, sizes } = {}) {
     const size = fig.size || 'reading';
-    return `<figure class="fig fig-${size}">${media(fig, handle, { sizes: sizes || SPAN[size], eager })}`
+    return `<figure class="fig fig-${size}${fig.blend ? ' fig-blend' : ''}">${media(fig, handle, { sizes: sizes || SPAN[size], eager })}`
         + (fig.caption ? `<figcaption>${fig.caption}</figcaption>` : '') + `</figure>`;
 }
 
@@ -178,7 +182,7 @@ function page({ title, description, pathname, ogImage, body, head = '' }) {
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
 ${image ? `<meta property="og:image" content="${image}">\n<meta name="twitter:card" content="summary_large_image">` : '<meta name="twitter:card" content="summary">'}
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="${background}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16'/%3E%3C/svg%3E">
 <link rel="preload" href="/assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/barlow-500.woff2" as="font" type="font/woff2" crossorigin>

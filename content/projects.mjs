@@ -28,6 +28,7 @@
  *   { video, poster, alt, caption, size }
  *   size: 'reading' (text column, default), 'wide' (8 columns) or 'full' (all 12 columns)
  *   trim: true removes empty transparent margins around a render (never any of the part itself)
+ *   blend: true lets the page colour show through a diagram saved on solid white
  *   format: 'png' for diagrams and screenshots; photos and renders default to jpg
  *   temperature / exposure: white balance (K, negative cools) and exposure (EV) correction only
  */
@@ -164,7 +165,8 @@ export default [
                 src: 'images/Projects/Flappy/Flappy MPC Algo.drawio.png',
                 alt: 'Flowchart: generate the game, read pipe and bird positions, choose a sequence length N, generate all 2^N input sequences, simulate and score each one, apply the first input of the cheapest, then repeat.',
                 caption: 'The first version’s loop. Only the first input of the lowest-cost sequence reaches the bird before the search starts again from the new positions.',
-                format: 'png'
+                format: 'png',
+                blend: true
             } },
             { h: 'A clone of the game came first' },
             { p: 'The idea came from a video of a neural network learning Flappy Bird through reinforcement learning; I wanted to see whether model predictive control could do the same. I built a clone in Python with Pygame so I had a version I could manipulate, and matched it closely to the original before starting on the controller.' },
