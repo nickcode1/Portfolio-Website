@@ -1,5 +1,5 @@
 /*
- * Portfolio content for the terminal.
+ * Portfolio content.
  *
  * Project body blocks:
  *   { h: 'Heading' }              section heading
@@ -8,27 +8,26 @@
  *   { list: ['...'] }             bulleted list
  *   { steps: ['...'] }            numbered list
  *   { media: [ ... ] }            images / videos, laid out in a grid
- *       { image: 'path', caption: '...', tone: 'invert' }
+ *       { image: 'path', caption: '...' }
  *       { video: 'path', caption: '...' }
- *     tone 'invert' suits dark-on-light diagrams, 'dim' tames renders and photos with light
- *     backgrounds; leave it off for anything on a dark or transparent background.
+ *     tone 'invert' is only for line art drawn in white on a transparent background,
+ *     which would otherwise vanish on the light page.
+ *     tone 'blend' is for diagrams with a white background, so it takes on the page colour.
  *   { link: 'url', label: '...' } external link
  *   { table: { head: [...], rows: [[...]] } }
  */
 window.PORTFOLIO = {
     owner: {
         name: 'Nicholas Harrison',
-        lines: ["",""
-            
-        ],
+        tagline: 'MEng Robotics, University of Toronto',
         email: 'n.harrison@mail.utoronto.ca',
         github: 'https://github.com/nickcode1',
         linkedin: 'https://www.linkedin.com/in/nickharrison-/',
         resume: 'resume.pdf'
     },
 
-    personnel: {
-        portrait: 'images/person.jpg',
+    about: {
+        portrait: '',   // image path; leave empty for no photo
         meta: [
             ['Name', 'Nicholas Harrison'],
             ['Program', 'MEng, Robotics'],
@@ -91,16 +90,16 @@ window.PORTFOLIO = {
                 { p: 'The premise of Flappy Bird is simple: pairs of pipes move across the screen, and it is the goal to pass through as many pipes as possible. The only control input for the player is to tap the screen, which makes the bird jump and gain altitude.' },
                 { p: 'Building a clone of Flappy Bird for manipulation was the first step. Once I had a version that I felt matched the original game close enough, I started to conceptualize the control algorithm.' },
                 { media: [
-                    { image: 'images/Projects/Flappy/screen-shot-2014-02-02-at-7-29-40-pm.webp', caption: 'Original Flappy Bird', tone: 'dim' },
-                    { image: 'images/Projects/Flappy/mygame.png', caption: 'Clone', tone: 'dim' }
+                    { image: 'images/Projects/Flappy/screen-shot-2014-02-02-at-7-29-40-pm.webp', caption: 'Original Flappy Bird' },
+                    { image: 'images/Projects/Flappy/mygame.png', caption: 'Clone' }
                 ] },
                 { h: 'Algorithm' },
                 { p: 'MPC is a control method that works by optimizing the control horizon of a given system. Applied to Flappy Bird, this means choosing an optimal set of N different inputs. Since there is only one input for Flappy Bird, we can consider the two options 0 or 1, where 1 is a jump (tap) and 0 indicates doing nothing.' },
                 { sub: 'V1' },
                 { p: 'For an input sequence of length N, we have 2^N different sequences to evaluate. To evaluate each sequence, I devised a cost function that is dependent on the distance of the bird from the center axis of the pipe gap, the velocity of the bird, the choice to jump and the crash scenario. The sequence with the lowest cost will be chosen as the optimal control path.' },
                 { media: [
-                    { image: 'images/Projects/Flappy/Flappy MPC Algo.drawio.png', caption: 'Custom algorithm', tone: 'invert' },
-                    { image: 'images/Projects/Flappy/mpcexample.png', caption: 'MPC diagram (source: Control.com)', tone: 'invert' }
+                    { image: 'images/Projects/Flappy/Flappy MPC Algo.drawio.png', caption: 'Custom algorithm', tone: 'blend' },
+                    { image: 'images/Projects/Flappy/mpcexample.png', caption: 'MPC diagram (source: Control.com)', tone: 'blend' }
                 ] },
                 { sub: 'V2' },
                 { p: 'Evaluating 2^N sequences every frame is very computationally expensive... time complexity of O(N &middot; 2^N) expensive. Scaling this algorithm to predict further in the future required improving the core algorithm.' },
@@ -166,7 +165,7 @@ window.PORTFOLIO = {
                 { media: [
                     { image: 'images/Projects/EFC/frame.png', caption: 'Wing frame: ribs and spars' },
                     { image: 'images/Projects/EFC/Aileron Servo Mount ME5953 With 6.5 inch Chord v13.png', caption: 'Aileron servo mount' },
-                    { image: 'images/Projects/EFC/Section view aileron.png', caption: 'Aileron section view', tone: 'invert' },
+                    { image: 'images/Projects/EFC/Section view aileron.png', caption: 'Aileron section view', tone: 'blend' },
                     { image: 'images/Projects/EFC/AutopilotFlowchart.drawio.png', caption: 'Autopilot flowchart (PID control)', tone: 'invert' }
                 ] },
                 { link: 'https://www.youtube.com/watch?v=eBkKeZWz6Xw', label: 'Flight Test Video (YouTube)' }
@@ -228,7 +227,7 @@ window.PORTFOLIO = {
                 { p: 'Lightweight enough to be mounted onto mobile infantry vehicles or temporarily deployed on tripods to protect forward operating bases (FOBs).' },
                 { media: [
                     { video: 'Videos/Airport Control Demo.mp4', caption: 'Airport control demo' },
-                    { image: 'images/Projects/SKYSWEEP/Vehicle-mounted-Centauri-TriAD-counter-drone-system.jpg', caption: 'Reference: vehicle-mounted counter-drone system', tone: 'dim' }
+                    { image: 'images/Projects/SKYSWEEP/Vehicle-mounted-Centauri-TriAD-counter-drone-system.jpg', caption: 'Reference: vehicle-mounted counter-drone system' }
                 ] },
                 { h: 'Security & Misuse Mitigations' },
                 { p: 'Proactively engineering safeguards against accidental targeting and both physical and remote exploitation.' },
@@ -272,8 +271,8 @@ window.PORTFOLIO = {
                 ] },
                 { h: 'The Final Design' },
                 { media: [
-                    { image: 'images/Projects/Landing Gear/Ortho1.png', caption: 'Landing gear assembly', tone: 'dim' },
-                    { image: 'images/Projects/Landing Gear/Locking Mechanism.png', caption: 'Locking mechanism', tone: 'dim' }
+                    { image: 'images/Projects/Landing Gear/Ortho1.png', caption: 'Landing gear assembly' },
+                    { image: 'images/Projects/Landing Gear/Locking Mechanism.png', caption: 'Locking mechanism' }
                 ] }
             ]
         },
