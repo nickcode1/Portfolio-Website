@@ -133,6 +133,7 @@ const SPAN = {
     full: '(min-width: 1360px) 1280px, (min-width: 720px) calc(100vw - 80px), calc(100vw - 40px)',
     seven: '(min-width: 1360px) 737px, (min-width: 720px) calc((100vw - 80px) * 0.575), calc(100vw - 40px)',
     five: '(min-width: 1360px) 519px, (min-width: 720px) calc((100vw - 80px) * 0.405), calc(100vw - 40px)',
+    third: '(min-width: 1360px) 411px, (min-width: 1000px) calc((100vw - 128px) / 3), (min-width: 720px) calc((100vw - 104px) / 2), calc(100vw - 40px)',
     reading: '(min-width: 720px) 560px, calc(100vw - 40px)',
     wide: '(min-width: 1360px) 845px, (min-width: 720px) calc((100vw - 80px) * 0.66), calc(100vw - 40px)',
     half: '(min-width: 1360px) 628px, (min-width: 720px) calc((100vw - 104px) / 2), calc(100vw - 40px)'
@@ -243,16 +244,17 @@ processImages();
 
 // --- Home ----------------------------------------------------------------------------------
 
-function featured(p, slot, eager) {
+function card(p, slot, { eager = false, level = 2 } = {}) {
     const href = hasPage(p) ? projectUrl(p) : null;
-    const sizes = { lead: SPAN.full, seven: SPAN.seven, five: SPAN.five }[slot];
+    const sizes = { lead: SPAN.full, seven: SPAN.seven, five: SPAN.five, third: SPAN.third }[slot];
     const fig = p.hero.video ? { ...p.hero, video: null } : p.hero; // still image on the home page
     const pic = img(p._hero, { alt: fig.alt, sizes, eager });
     const title = esc(p.title);
-    return `<article class="work work-${slot}">
+    const crop = slot === 'third' && p.hero.card ? ` card-${p.hero.card}` : '';
+    return `<article class="work work-${slot}${crop}">
 ${href ? `<a class="work-image" href="${href}" tabindex="-1" aria-hidden="true">${pic}</a>` : `<div class="work-image">${pic}</div>`}
-<h2 class="work-title">${href ? `<a href="${href}">${title}</a>` : title}</h2>
-<p class="work-summary">${p.summary}</p>
+<h${level} class="work-title">${href ? `<a href="${href}">${title}</a>` : title}</h${level}>
+<p class="work-summary">${p.summary || p.line}</p>
 <p class="detail">${esc(p.year)}</p>
 </article>`;
 }
@@ -263,25 +265,20 @@ function home() {
     for (const p of projects) if (p.legacy?.hash) hashes[p.legacy.hash] = hasPage(p) ? projectUrl(p) : '/';
     const head = `<script>(function(){var h=decodeURIComponent(location.hash.slice(1));if(h.charAt(0)!=='/')return;var m=${JSON.stringify(hashes)};location.replace(m[h]||'/');})();</script>\n`;
 
-    const list = rest.map(p => {
-        const title = hasPage(p) ? `<a href="${projectUrl(p)}">${esc(p.title)}</a>` : esc(p.title);
-        return `<li><h3 class="list-title">${title}</h3><p class="list-line">${p.line}</p><p class="list-year">${esc(p.year)}</p></li>`;
-    }).join('\n');
-
     const body = `<h1 class="visually-hidden">${esc(site.name)}</h1>
 <p class="intro">${site.home.intro}</p>
 <div class="works">
-${featured(lead, 'lead', true)}
+${card(lead, 'lead', { eager: true })}
 <div class="work-pair">
-${featured(a, 'seven', false)}
-${featured(b, 'five', false)}
+${card(a, 'seven')}
+${card(b, 'five')}
 </div>
 </div>
 <section class="more" aria-labelledby="more-heading">
 <h2 id="more-heading" class="heading">${esc(site.home.moreHeading)}</h2>
-<ul class="list">
-${list}
-</ul>
+<div class="cards">
+${rest.map(p => card(p, 'third', { level: 3 })).join('\n')}
+</div>
 </section>`;
 
     return page({

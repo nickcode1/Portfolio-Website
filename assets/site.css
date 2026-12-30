@@ -111,7 +111,6 @@ a:hover {
 .site-name,
 .site-header nav a,
 .work-title a,
-.list-title a,
 .next a {
     text-decoration-line: none;
 }
@@ -121,7 +120,6 @@ a:hover {
 .site-header nav a[aria-current="page"],
 .work-title a:hover,
 .work:has(.work-image:hover) .work-title a,
-.list-title a:hover,
 .next a:hover {
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
@@ -292,32 +290,30 @@ figcaption,
     margin-bottom: var(--s3);
 }
 
-.list li {
+.cards {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gutter);
-    align-items: baseline;
-    padding-block: var(--s2);
-    border-top: 1px solid var(--line);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s4) var(--gutter);
 }
 
-.list li:last-child {
-    border-bottom: 1px solid var(--line);
+/* Same frame for every image, so titles line up across a row. */
+.cards .work-image img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
 }
 
-.list-title {
-    grid-column: 1 / span 4;
-    font-size: 17px;
+.cards .card-whole .work-image img {
+    object-fit: contain;
 }
 
-.list-line {
-    grid-column: 5 / span 6;
+.cards .card-left .work-image img {
+    object-position: left;
 }
 
-.list-year {
-    grid-column: 11 / span 2;
-    font-size: 14px;
-    color: var(--muted);
+@media (max-width: 999px) {
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 719px) {
@@ -339,13 +335,8 @@ figcaption,
         margin-top: var(--s5);
     }
 
-    .list li {
-        display: block;
-    }
-
-    .list-line,
-    .list-year {
-        margin-top: var(--s1);
+    .cards {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -485,7 +476,7 @@ figcaption,
     margin-top: var(--s6);
 }
 
-/* Tables: the only place lines appear, with lists. */
+/* Tables: the only place lines appear. */
 
 .table {
     width: 100%;

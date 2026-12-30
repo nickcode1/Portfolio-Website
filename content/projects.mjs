@@ -1,6 +1,6 @@
 /*
  * Projects, in the order they appear on the home page.
- * The first project spans the full width, the next two sit side by side, the rest form a text list.
+ * The first project spans the full width, the next two sit side by side, the rest are cards, three to a row.
  * Adding a project means adding an entry here and running `node scripts/build.mjs`.
  *
  * Fields
@@ -11,7 +11,7 @@
  *   when        term and duration, shown under the outcome
  *   outcome     one sentence giving the result; first line of the project page and its meta description
  *   summary     home page, under the image: what it is and what was hard about it (featured projects only)
- *   line        home page text list: one line (other projects only)
+ *   line        home page card: one line (other projects only)
  *   hero        the best image: a figure (see below)
  *   legacy      old addresses that should redirect here: { file, hash }
  *   body        blocks, in order:
@@ -28,6 +28,7 @@
  *   { video, poster, alt, caption, size }
  *   size: 'reading' (text column, default), 'wide' (8 columns) or 'full' (all 12 columns)
  *   trim: true removes empty transparent margins around a render (never any of the part itself)
+ *   card (hero only): home page cards crop to 4:3; 'whole' fits the entire image instead, 'left' crops from the right
  *   blend: true lets the page colour show through a diagram saved on solid white
  *   format: 'png' for diagrams and screenshots; photos and renders default to jpg
  *   temperature / exposure: white balance (K, negative cools) and exposure (EV) correction only
@@ -192,6 +193,7 @@ export default [
             src: 'images/Projects/Mechatronics Applications/Main Assembly v100 angle 1.png',
             alt: 'CAD render of the robot: a four-wheeled chassis with yellow wheels, a blue jointed arm with a gripper, and a black claw.',
             caption: 'Final assembly in CAD: drive chassis, jointed arm and gripper.',
+            card: 'whole',
             size: 'full',
             trim: true
         },
@@ -307,6 +309,7 @@ export default [
             src: 'images/Projects/Sim Cockpit/render.png',
             alt: 'CAD render of a wooden cockpit: a seat with a tall back, a wheel stand holding a steering wheel, and pedals on the base.',
             caption: 'CAD render with the wheel and pedals in place.',
+            card: 'whole',
             size: 'wide',
             trim: true
         },
@@ -333,7 +336,8 @@ export default [
         hero: {
             src: 'images/Projects/Speaker Stands/Real Image.png',
             alt: 'A white printed stand holding a black audio monitor.',
-            caption: 'A printed stand in use.'
+            caption: 'A printed stand in use.',
+            card: 'whole'
         },
         legacy: { file: 'project-Speaker Stands.html', hash: '/archive/monitor-stands' },
         body: [
@@ -359,6 +363,7 @@ export default [
             src: 'images/Projects/AI Meet/HOME.png',
             alt: 'Dark app screen titled MeetNote AI, with fields for meeting title and attendees, an orange Start Recording button and an audio upload panel.',
             caption: 'Home screen: record live, or upload an audio file.',
+            card: 'left',
             size: 'wide'
         },
         legacy: { file: 'project-meeting-minutes.html', hash: '/archive/meeting-minutes' },
